@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>generate vedio of full working of transformer in ai - Video Curriculum Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { background-color: #0B0F19; color: #E2E8F0; font-family: system-ui, -apple-system, sans-serif; }
+        .glass-card { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        .active-tab { border-color: #3B82F6; background: rgba(59, 130, 246, 0.15); }
+    </style>
+</head>
+<body class="min-h-screen p-6">
+    <div class="max-w-7xl mx-auto space-y-6">
+        <!-- Header -->
+        <header class="glass-card rounded-2xl p-6 flex justify-between items-center shadow-2xl">
+            <div>
+                <span class="px-3 py-1 bg-blue-500/20 text-blue-400 rounded-full text-xs font-semibold uppercase tracking-wider">Multi-Agent Video Pipeline</span>
+                <h1 class="text-3xl font-extrabold mt-2 text-white">generate vedio of full working of transformer in ai</h1>
+                <p class="text-slate-400 text-sm mt-1">Comprehensive visual explanation of generate vedio of full working of transformer in ai</p>
+            </div>
+            <div class="text-right">
+                <div class="text-2xl font-black text-blue-400">3 Scenes</div>
+                <div class="text-slate-400 text-xs mt-1">Total Duration: <span class="text-white font-medium">94.22s</span></div>
+            </div>
+        </header>
+
+        <!-- Scene Navigator & Viewer -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            <!-- Sidebar Scene List -->
+            <div class="lg:col-span-1 glass-card rounded-2xl p-4 space-y-2 max-h-[750px] overflow-y-auto">
+                <h3 class="text-xs font-semibold text-slate-400 uppercase px-3 py-2">Curriculum Scenes</h3>
+                <div id="scene-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Main Stage Viewer -->
+            <div class="lg:col-span-3 space-y-6">
+                <!-- Visual Canvas / Digital Board (Animation Director) -->
+                <div class="glass-card rounded-2xl p-6 relative min-h-[380px] flex flex-col justify-between overflow-hidden shadow-2xl border-blue-500/20">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <span id="stage-badge" class="px-2.5 py-0.5 rounded text-xs font-bold bg-indigo-500/30 text-indigo-300">S1</span>
+                            <h2 id="stage-title" class="text-2xl font-bold text-white mt-1">Scene Title</h2>
+                        </div>
+                        <div class="text-xs text-slate-400">Duration: <span id="stage-duration" class="font-bold text-emerald-400">35s</span></div>
+                    </div>
+
+                    <!-- Digital Board Animation Action Timeline (Animation Director) -->
+                    <div class="bg-slate-900/90 rounded-xl p-5 border border-slate-800 my-4">
+                        <div class="text-xs font-semibold text-cyan-400 uppercase tracking-wider mb-3 flex items-center justify-between">
+                            <span><i class="fas fa-paintbrush mr-2"></i>Digital Board Drawing & Animation Sequence (Visual Director)</span>
+                            <span class="text-[10px] text-slate-500">Progressive board build</span>
+                        </div>
+                        <div id="stage-visual-actions" class="space-y-2"></div>
+                    </div>
+
+                    <!-- On-Screen Visual Typography Elements (Writer Agent) -->
+                    <div class="bg-slate-900/60 rounded-xl p-4 border border-slate-800/80">
+                        <div class="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">Typography Anchors (Writer Agent)</div>
+                        <div id="stage-typography" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+                    </div>
+                </div>
+
+                <!-- Teacher Spoken Narration Audio Track -->
+                <div class="glass-card rounded-2xl p-6 shadow-xl border-emerald-500/20">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                <i class="fas fa-microphone-lines text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-white">Teacher Spoken Narration (Speaker Agent)</h3>
+                                <p class="text-xs text-slate-400">Natural voiceover narration aligned with scene keyframes</p>
+                            </div>
+                        </div>
+                        <button id="btn-speak" onclick="playTextToSpeech()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold rounded-lg transition shadow-lg flex items-center space-x-2">
+                            <i class="fas fa-play"></i> <span>Speak Narration</span>
+                        </button>
+                    </div>
+                    <div id="stage-narration" class="text-base leading-relaxed text-emerald-100 bg-slate-900/60 p-4 rounded-xl border border-emerald-500/20 italic"></div>
+                </div>
+
+                <!-- Temporal Synchronized Timeline -->
+                <div class="glass-card rounded-2xl p-6 shadow-xl">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-4">Multimodal Synchronized Timeline (Merger Agent)</h3>
+                    <div id="sync-timeline" class="space-y-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const manifestData = {
+  "topic": "generate vedio of full working of transformer in ai",
+  "learning_goal": "Comprehensive visual explanation of generate vedio of full working of transformer in ai",
+  "total_duration_seconds": 94.22,
+  "scenes": [
+    {
+      "scene_id": "S1",
+      "title": "The Monolithic Bottleneck in Multimodal Video",
+      "target_duration_seconds": 35.0,
+      "actual_duration_seconds": 34.22,
+      "duration_adjustment_factor": 17.11,
+      "speaker": {
+        "scene_id": "S1",
+        "narration": "When we try to create educational videos automatically, it is tempting to ask a single system to do everything at once—write the script, time the voiceover, and coordinate every visual element. But when one system juggles all those responsibilities simultaneously, things quickly fall apart. The voiceover loses sync with the ideas, key concepts get dropped, and the structure drifts. To build videos that actually teach effectively, we have to break this overwhelming task into clear, specialized stages.",
+        "word_count": 77,
+        "audio_duration_seconds": 34.22
+      },
+      "writer": {
+        "scene_id": "S1",
+        "text_elements": [
+          {
+            "id": "T1_1",
+            "text": "The Monolithic Bottleneck",
+            "action": "WRITE",
+            "position": "top-center",
+            "start_relation": "scene_start",
+            "duration": "1.5s"
+          },
+          {
+            "id": "T1_2",
+            "text": "Single-Prompt Multimodal Generation",
+            "action": "FADE_IN",
+            "position": "mid-top",
+            "start_relation": "after_T1_1",
+            "duration": "1.0s"
+          },
+          {
+            "id": "T1_3",
+            "text": "Context Drift & Desynchronization",
+            "action": "WRITE",
+            "position": "mid-center",
+            "start_relation": "after_T1_2",
+            "duration": "1.2s"
+          },
+          {
+            "id": "T1_4",
+            "text": "Solution: Decoupled Stage Decomposition",
+            "action": "HIGHLIGHT",
+            "position": "bottom-center",
+            "start_relation": "after_T1_3",
+            "duration": "1.5s"
+          }
+        ]
+      },
+      "visual": {
+        "scene_id": "S1",
+        "title": "Scene S1",
+        "theme": "dark",
+        "palette": {
+          "background": "#0B0F19",
+          "primary": "#3B82F6",
+          "secondary": "#10B981",
+          "accent": "#F59E0B",
+          "warning": "#EF4444",
+          "text": "#F8FAFC",
+          "subtext": "#94A3B8"
+        },
+        "visual_actions": [
+          {
+            "step": 1,
+            "action": "WRITE_TEXT",
+            "object_id": "txt_title",
+            "parameters": {
+              "text": "The Monolithic Bottleneck",
+              "position": "top_center",
+              "color": "primary"
+            },
+            "duration": "1.5s"
+          },
+          {
+            "step": 2,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "box_mono",
+            "parameters": {
+              "label": "Single Monolithic Model",
+              "position": "center",
+              "width": 5.0,
+              "height": 2.5,
+              "color": "primary"
+            },
+            "duration": "1.0s"
+          },
+          {
+            "step": 3,
+            "action": "DRAW_PATH",
+            "object_id": "path_tasks",
+            "parameters": {
+              "type": "bracket_flow",
+              "from_object": "box_mono",
+              "sub_items": [
+                "Voiceover",
+                "Animation",
+                "Typography",
+                "Timing"
+              ],
+              "position": "bottom_center",
+              "color": "subtext"
+            },
+            "duration": "2.0s"
+          },
+          {
+            "step": 4,
+            "action": "HIGHLIGHT",
+            "object_id": "box_mono",
+            "parameters": {
+              "effect": "shake_and_pulse",
+              "color": "warning"
+            },
+            "duration": "1.5s"
+          },
+          {
+            "step": 5,
+            "action": "WRITE_TEXT",
+            "object_id": "txt_fail_label",
+            "parameters": {
+              "text": "Context Drift & Desync",
+              "position": "bottom_center",
+              "color": "warning"
+            },
+            "duration": "1.2s"
+          }
+        ],
+        "elements": [
+          {
+            "element_id": "E1",
+            "element_type": "diagram_node",
+            "description": "Dispatcher Node",
+            "position": "center",
+            "color": "#3B82F6"
+          }
+        ],
+        "animations": [
+          {
+            "animation_id": "A1",
+            "target_element_id": "E1",
+            "action": "fade_in",
+            "start_time_seconds": 0.5,
+            "duration_seconds": 1.5,
+            "parameters": {}
+          }
+        ]
+      },
+      "sync_layers": [
+        {
+          "timestamp_start": 0.0,
+          "timestamp_end": 6.84,
+          "spoken_phrase": "When we try to create educational videos automatically, it is tempting to ask a single system to do everything at once",
+          "visual_action": null,
+          "visual_animation_id": "A1",
+          "text_overlay": "The Monolithic Bottleneck",
+          "text_action": "WRITE"
+        },
+        {
+          "timestamp_start": 6.84,
+          "timestamp_end": 13.69,
+          "spoken_phrase": "write the script, time the voiceover, and coordinate every visual element",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "Single-Prompt Multimodal Generation",
+          "text_action": "FADE_IN"
+        },
+        {
+          "timestamp_start": 13.69,
+          "timestamp_end": 20.53,
+          "spoken_phrase": "But when one system juggles all those responsibilities simultaneously, things quickly fall apart",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "Context Drift & Desynchronization",
+          "text_action": "WRITE"
+        },
+        {
+          "timestamp_start": 20.53,
+          "timestamp_end": 27.38,
+          "spoken_phrase": "The voiceover loses sync with the ideas, key concepts get dropped, and the structure drifts",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "Solution: Decoupled Stage Decomposition",
+          "text_action": "HIGHLIGHT"
+        },
+        {
+          "timestamp_start": 27.38,
+          "timestamp_end": 34.22,
+          "spoken_phrase": "To build videos that actually teach effectively, we have to break this overwhelming task into clear, specialized stages",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "The Monolithic Bottleneck",
+          "text_action": "WRITE"
+        }
+      ]
+    },
+    {
+      "scene_id": "S2",
+      "title": "Hierarchical Multi-Agent Decomposition",
+      "target_duration_seconds": 45.0,
+      "actual_duration_seconds": 31.11,
+      "duration_adjustment_factor": 15.55,
+      "speaker": {
+        "scene_id": "S2",
+        "narration": "To solve this bottleneck, we use a hierarchical multi-agent architecture. Instead of one massive prompt, we start with a central outline that defines the curriculum. Then, we fan out the work simultaneously to three dedicated specialists: one writes the spoken narration, one extracts key visual text, and one designs the motion layout. Because they all follow the same strict blueprint, they can work completely independently without stepping on each other.",
+        "word_count": 70,
+        "audio_duration_seconds": 31.11
+      },
+      "writer": {
+        "scene_id": "S2",
+        "text_elements": [
+          {
+            "id": "T2_1",
+            "text": "Hierarchical Multi-Agent Architecture",
+            "action": "WRITE",
+            "position": "top-center",
+            "start_relation": "scene_start",
+            "duration": "1.5s"
+          },
+          {
+            "id": "T2_2",
+            "text": "Central Outline Dispatcher",
+            "action": "FADE_IN",
+            "position": "mid-top",
+            "start_relation": "after_T2_1",
+            "duration": "1.0s"
+          },
+          {
+            "id": "T2_3",
+            "text": "Speaker | Writer | Visual",
+            "action": "FADE_IN",
+            "position": "mid-center",
+            "start_relation": "after_T2_2",
+            "duration": "1.0s"
+          },
+          {
+            "id": "T2_4",
+            "text": "Asynchronous Parallel Fan-Out",
+            "action": "HIGHLIGHT",
+            "position": "bottom-center",
+            "start_relation": "after_T2_3",
+            "duration": "1.2s"
+          }
+        ]
+      },
+      "visual": {
+        "scene_id": "S2",
+        "title": "Scene S2",
+        "theme": "dark",
+        "palette": {
+          "background": "#0B0F19",
+          "primary": "#3B82F6",
+          "secondary": "#10B981",
+          "accent": "#F59E0B",
+          "warning": "#EF4444",
+          "text": "#F8FAFC",
+          "subtext": "#94A3B8"
+        },
+        "visual_actions": [
+          {
+            "step": 1,
+            "action": "TRANSFORM",
+            "object_id": "txt_title",
+            "parameters": {
+              "new_text": "Hierarchical Multi-Agent Architecture",
+              "position": "top_center",
+              "color": "primary"
+            },
+            "duration": "1.0s"
+          },
+          {
+            "step": 2,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_outline",
+            "parameters": {
+              "label": "Outline Dispatcher",
+              "position": "top_mid",
+              "width": 3.8,
+              "height": 1.4,
+              "color": "primary"
+            },
+            "duration": "1.2s"
+          },
+          {
+            "step": 3,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_speaker",
+            "parameters": {
+              "label": "Speaker Agent",
+              "position": "mid_left",
+              "width": 2.8,
+              "height": 1.4,
+              "color": "secondary"
+            },
+            "duration": "0.8s"
+          },
+          {
+            "step": 4,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_writer",
+            "parameters": {
+              "label": "Writer Agent",
+              "position": "mid_center",
+              "width": 2.8,
+              "height": 1.4,
+              "color": "accent"
+            },
+            "duration": "0.8s"
+          },
+          {
+            "step": 5,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_visual",
+            "parameters": {
+              "label": "Visual Agent",
+              "position": "mid_right",
+              "width": 2.8,
+              "height": 1.4,
+              "color": "#EC4899"
+            },
+            "duration": "0.8s"
+          },
+          {
+            "step": 6,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_out_to_speaker",
+            "parameters": {
+              "source_id": "node_outline",
+              "destination_id": "node_speaker",
+              "color": "subtext"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 7,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_out_to_writer",
+            "parameters": {
+              "source_id": "node_outline",
+              "destination_id": "node_writer",
+              "color": "subtext"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 8,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_out_to_visual",
+            "parameters": {
+              "source_id": "node_outline",
+              "destination_id": "node_visual",
+              "color": "subtext"
+            },
+            "duration": "0.6s"
+          }
+        ],
+        "elements": [
+          {
+            "element_id": "E1",
+            "element_type": "diagram_node",
+            "description": "Dispatcher Node",
+            "position": "center",
+            "color": "#3B82F6"
+          }
+        ],
+        "animations": [
+          {
+            "animation_id": "A1",
+            "target_element_id": "E1",
+            "action": "fade_in",
+            "start_time_seconds": 0.5,
+            "duration_seconds": 1.5,
+            "parameters": {}
+          }
+        ]
+      },
+      "sync_layers": [
+        {
+          "timestamp_start": 0.0,
+          "timestamp_end": 7.78,
+          "spoken_phrase": "To solve this bottleneck, we use a hierarchical multi-agent architecture",
+          "visual_action": null,
+          "visual_animation_id": "A1",
+          "text_overlay": "Hierarchical Multi-Agent Architecture",
+          "text_action": "WRITE"
+        },
+        {
+          "timestamp_start": 7.78,
+          "timestamp_end": 15.55,
+          "spoken_phrase": "Instead of one massive prompt, we start with a central outline that defines the curriculum",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "Central Outline Dispatcher",
+          "text_action": "FADE_IN"
+        },
+        {
+          "timestamp_start": 15.55,
+          "timestamp_end": 23.33,
+          "spoken_phrase": "Then, we fan out the work simultaneously to three dedicated specialists: one writes the spoken narration, one extracts key visual text, and one designs the motion layout",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "Speaker | Writer | Visual",
+          "text_action": "FADE_IN"
+        },
+        {
+          "timestamp_start": 23.33,
+          "timestamp_end": 31.11,
+          "spoken_phrase": "Because they all follow the same strict blueprint, they can work completely independently without stepping on each other",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "Asynchronous Parallel Fan-Out",
+          "text_action": "HIGHLIGHT"
+        }
+      ]
+    },
+    {
+      "scene_id": "S3",
+      "title": "Parallel Worker Execution & Temporal Merge",
+      "target_duration_seconds": 40.0,
+      "actual_duration_seconds": 28.89,
+      "duration_adjustment_factor": 14.45,
+      "speaker": {
+        "scene_id": "S3",
+        "narration": "Once our three specialists finish their work, we enter the final stage: temporal merging. Think of this like an automated video editor. The merger takes the recorded voiceover, measures its exact spoken timing, and clamps each visual animation and text overlay directly to those audio anchors. If an animation runs slightly too long, the merger automatically adjusts the pace so everything lands in perfect harmony.",
+        "word_count": 65,
+        "audio_duration_seconds": 28.89
+      },
+      "writer": {
+        "scene_id": "S3",
+        "text_elements": [
+          {
+            "id": "T3_1",
+            "text": "Temporal Merging & Synchronization",
+            "action": "WRITE",
+            "position": "top-center",
+            "start_relation": "scene_start",
+            "duration": "1.5s"
+          },
+          {
+            "id": "T3_2",
+            "text": "Audio Syllable Anchoring",
+            "action": "FADE_IN",
+            "position": "mid-top",
+            "start_relation": "after_T3_1",
+            "duration": "1.0s"
+          },
+          {
+            "id": "T3_3",
+            "text": "Dynamic Keyframe Alignment",
+            "action": "TRANSFORM",
+            "position": "mid-center",
+            "start_relation": "after_T3_2",
+            "duration": "1.2s"
+          },
+          {
+            "id": "T3_4",
+            "text": "Unified Production Master Manifest",
+            "action": "HIGHLIGHT",
+            "position": "bottom-center",
+            "start_relation": "after_T3_3",
+            "duration": "1.5s"
+          }
+        ]
+      },
+      "visual": {
+        "scene_id": "S3",
+        "title": "Scene S3",
+        "theme": "dark",
+        "palette": {
+          "background": "#0B0F19",
+          "primary": "#3B82F6",
+          "secondary": "#10B981",
+          "accent": "#F59E0B",
+          "warning": "#EF4444",
+          "text": "#F8FAFC",
+          "subtext": "#94A3B8"
+        },
+        "visual_actions": [
+          {
+            "step": 1,
+            "action": "TRANSFORM",
+            "object_id": "txt_title",
+            "parameters": {
+              "new_text": "Temporal Synchronization & Merging",
+              "position": "top_center",
+              "color": "primary"
+            },
+            "duration": "1.0s"
+          },
+          {
+            "step": 2,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_merger",
+            "parameters": {
+              "label": "Merger Agent (Sync Engine)",
+              "position": "bottom_center",
+              "width": 5.0,
+              "height": 1.6,
+              "color": "#8B5CF6"
+            },
+            "duration": "1.0s"
+          },
+          {
+            "step": 3,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_speaker_to_merge",
+            "parameters": {
+              "source_id": "node_speaker",
+              "destination_id": "node_merger",
+              "color": "secondary"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 4,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_writer_to_merge",
+            "parameters": {
+              "source_id": "node_writer",
+              "destination_id": "node_merger",
+              "color": "accent"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 5,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_visual_to_merge",
+            "parameters": {
+              "source_id": "node_visual",
+              "destination_id": "node_merger",
+              "color": "#EC4899"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 6,
+            "action": "HIGHLIGHT",
+            "object_id": "node_merger",
+            "parameters": {
+              "effect": "glow_border",
+              "color": "#8B5CF6"
+            },
+            "duration": "1.5s"
+          }
+        ],
+        "elements": [
+          {
+            "element_id": "E1",
+            "element_type": "diagram_node",
+            "description": "Dispatcher Node",
+            "position": "center",
+            "color": "#3B82F6"
+          }
+        ],
+        "animations": [
+          {
+            "animation_id": "A1",
+            "target_element_id": "E1",
+            "action": "fade_in",
+            "start_time_seconds": 0.5,
+            "duration_seconds": 1.5,
+            "parameters": {}
+          }
+        ]
+      },
+      "sync_layers": [
+        {
+          "timestamp_start": 0.0,
+          "timestamp_end": 7.22,
+          "spoken_phrase": "Once our three specialists finish their work, we enter the final stage: temporal merging",
+          "visual_action": null,
+          "visual_animation_id": "A1",
+          "text_overlay": "Temporal Merging & Synchronization",
+          "text_action": "WRITE"
+        },
+        {
+          "timestamp_start": 7.22,
+          "timestamp_end": 14.45,
+          "spoken_phrase": "Think of this like an automated video editor",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "Audio Syllable Anchoring",
+          "text_action": "FADE_IN"
+        },
+        {
+          "timestamp_start": 14.45,
+          "timestamp_end": 21.67,
+          "spoken_phrase": "The merger takes the recorded voiceover, measures its exact spoken timing, and clamps each visual animation and text overlay directly to those audio anchors",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "Dynamic Keyframe Alignment",
+          "text_action": "TRANSFORM"
+        },
+        {
+          "timestamp_start": 21.67,
+          "timestamp_end": 28.89,
+          "spoken_phrase": "If an animation runs slightly too long, the merger automatically adjusts the pace so everything lands in perfect harmony",
+          "visual_action": null,
+          "visual_animation_id": null,
+          "text_overlay": "Unified Production Master Manifest",
+          "text_action": "HIGHLIGHT"
+        }
+      ]
+    }
+  ],
+  "validated_plan": {
+    "video": {
+      "topic": "generate vedio of full working of transformer in ai",
+      "theme": "dark",
+      "scenes": [
+        {
+          "scene_id": "S1",
+          "duration": 34.22,
+          "narration": "When we try to create educational videos automatically, it is tempting to ask a single system to do everything at once—write the script, time the voiceover, and coordinate every visual element. But when one system juggles all those responsibilities simultaneously, things quickly fall apart. The voiceover loses sync with the ideas, key concepts get dropped, and the structure drifts. To build videos that actually teach effectively, we have to break this overwhelming task into clear, specialized stages.",
+          "text_actions": [
+            {
+              "id": "T1_1",
+              "text": "The Monolithic Bottleneck",
+              "action": "WRITE",
+              "position": "top-center",
+              "start_relation": "scene_start",
+              "duration": "1.5s"
+            },
+            {
+              "id": "T1_2",
+              "text": "Single-Prompt Multimodal Generation",
+              "action": "FADE_IN",
+              "position": "mid-top",
+              "start_relation": "after_T1_1",
+              "duration": "1.0s"
+            },
+            {
+              "id": "T1_3",
+              "text": "Context Drift & Desynchronization",
+              "action": "WRITE",
+              "position": "mid-center",
+              "start_relation": "after_T1_2",
+              "duration": "1.2s"
+            },
+            {
+              "id": "T1_4",
+              "text": "Solution: Decoupled Stage Decomposition",
+              "action": "HIGHLIGHT",
+              "position": "bottom-center",
+              "start_relation": "after_T1_3",
+              "duration": "1.5s"
+            }
+          ],
+          "visual_actions": [
+            {
+              "step": 1,
+              "action": "WRITE_TEXT",
+              "object_id": "txt_title",
+              "parameters": {
+                "text": "The Monolithic Bottleneck",
+                "position": "top_center",
+                "color": "primary"
+              },
+              "duration": "1.5s"
+            },
+            {
+              "step": 2,
+              "action": "CREATE_RECTANGLE",
+              "object_id": "box_mono",
+              "parameters": {
+                "label": "Single Monolithic Model",
+                "position": "center",
+                "width": 5.0,
+                "height": 2.5,
+                "color": "primary"
+              },
+              "duration": "1.0s"
+            },
+            {
+              "step": 3,
+              "action": "DRAW_PATH",
+              "object_id": "path_tasks",
+              "parameters": {
+                "type": "bracket_flow",
+                "from_object": "box_mono",
+                "sub_items": [
+                  "Voiceover",
+                  "Animation",
+                  "Typography",
+                  "Timing"
+                ],
+                "position": "bottom_center",
+                "color": "subtext"
+              },
+              "duration": "2.0s"
+            },
+            {
+              "step": 4,
+              "action": "HIGHLIGHT",
+              "object_id": "box_mono",
+              "parameters": {
+                "effect": "shake_and_pulse",
+                "color": "warning"
+              },
+              "duration": "1.5s"
+            },
+            {
+              "step": 5,
+              "action": "WRITE_TEXT",
+              "object_id": "txt_fail_label",
+              "parameters": {
+                "text": "Context Drift & Desync",
+                "position": "bottom_center",
+                "color": "warning"
+              },
+              "duration": "1.2s"
+            }
+          ]
+        },
+        {
+          "scene_id": "S2",
+          "duration": 31.11,
+          "narration": "To solve this bottleneck, we use a hierarchical multi-agent architecture. Instead of one massive prompt, we start with a central outline that defines the curriculum. Then, we fan out the work simultaneously to three dedicated specialists: one writes the spoken narration, one extracts key visual text, and one designs the motion layout. Because they all follow the same strict blueprint, they can work completely independently without stepping on each other.",
+          "text_actions": [
+            {
+              "id": "T2_1",
+              "text": "Hierarchical Multi-Agent Architecture",
+              "action": "WRITE",
+              "position": "top-center",
+              "start_relation": "scene_start",
+              "duration": "1.5s"
+            },
+            {
+              "id": "T2_2",
+              "text": "Central Outline Dispatcher",
+              "action": "FADE_IN",
+              "position": "mid-top",
+              "start_relation": "after_T2_1",
+              "duration": "1.0s"
+            },
+            {
+              "id": "T2_3",
+              "text": "Speaker | Writer | Visual",
+              "action": "FADE_IN",
+              "position": "mid-center",
+              "start_relation": "after_T2_2",
+              "duration": "1.0s"
+            },
+            {
+              "id": "T2_4",
+              "text": "Asynchronous Parallel Fan-Out",
+              "action": "HIGHLIGHT",
+              "position": "bottom-center",
+              "start_relation": "after_T2_3",
+              "duration": "1.2s"
+            }
+          ],
+          "visual_actions": [
+            {
+              "step": 1,
+              "action": "TRANSFORM",
+              "object_id": "txt_title",
+              "parameters": {
+                "new_text": "Hierarchical Multi-Agent Architecture",
+                "position": "top_center",
+                "color": "primary"
+              },
+              "duration": "1.0s"
+            },
+            {
+              "step": 2,
+              "action": "CREATE_RECTANGLE",
+              "object_id": "node_outline",
+              "parameters": {
+                "label": "Outline Dispatcher",
+                "position": "top_mid",
+                "width": 3.8,
+                "height": 1.4,
+                "color": "primary"
+              },
+              "duration": "1.2s"
+            },
+            {
+              "step": 3,
+              "action": "CREATE_RECTANGLE",
+              "object_id": "node_speaker",
+              "parameters": {
+                "label": "Speaker Agent",
+                "position": "mid_left",
+                "width": 2.8,
+                "height": 1.4,
+                "color": "secondary"
+              },
+              "duration": "0.8s"
+            },
+            {
+              "step": 4,
+              "action": "CREATE_RECTANGLE",
+              "object_id": "node_writer",
+              "parameters": {
+                "label": "Writer Agent",
+                "position": "mid_center",
+                "width": 2.8,
+                "height": 1.4,
+                "color": "accent"
+              },
+              "duration": "0.8s"
+            },
+            {
+              "step": 5,
+              "action": "CREATE_RECTANGLE",
+              "object_id": "node_visual",
+              "parameters": {
+                "label": "Visual Agent",
+                "position": "mid_right",
+                "width": 2.8,
+                "height": 1.4,
+                "color": "#EC4899"
+              },
+              "duration": "0.8s"
+            },
+            {
+              "step": 6,
+              "action": "CREATE_ARROW",
+              "object_id": "arr_out_to_speaker",
+              "parameters": {
+                "source_id": "node_outline",
+                "destination_id": "node_speaker",
+                "color": "subtext"
+              },
+              "duration": "0.6s"
+            },
+            {
+              "step": 7,
+              "action": "CREATE_ARROW",
+              "object_id": "arr_out_to_writer",
+              "parameters": {
+                "source_id": "node_outline",
+                "destination_id": "node_writer",
+                "color": "subtext"
+              },
+              "duration": "0.6s"
+            },
+            {
+              "step": 8,
+              "action": "CREATE_ARROW",
+              "object_id": "arr_out_to_visual",
+              "parameters": {
+                "source_id": "node_outline",
+                "destination_id": "node_visual",
+                "color": "subtext"
+              },
+              "duration": "0.6s"
+            }
+          ]
+        },
+        {
+          "scene_id": "S3",
+          "duration": 28.89,
+          "narration": "Once our three specialists finish their work, we enter the final stage: temporal merging. Think of this like an automated video editor. The merger takes the recorded voiceover, measures its exact spoken timing, and clamps each visual animation and text overlay directly to those audio anchors. If an animation runs slightly too long, the merger automatically adjusts the pace so everything lands in perfect harmony.",
+          "text_actions": [
+            {
+              "id": "T3_1",
+              "text": "Temporal Merging & Synchronization",
+              "action": "WRITE",
+              "position": "top-center",
+              "start_relation": "scene_start",
+              "duration": "1.5s"
+            },
+            {
+              "id": "T3_2",
+              "text": "Audio Syllable Anchoring",
+              "action": "FADE_IN",
+              "position": "mid-top",
+              "start_relation": "after_T3_1",
+              "duration": "1.0s"
+            },
+            {
+              "id": "T3_3",
+              "text": "Dynamic Keyframe Alignment",
+              "action": "TRANSFORM",
+              "position": "mid-center",
+              "start_relation": "after_T3_2",
+              "duration": "1.2s"
+            },
+            {
+              "id": "T3_4",
+              "text": "Unified Production Master Manifest",
+              "action": "HIGHLIGHT",
+              "position": "bottom-center",
+              "start_relation": "after_T3_3",
+              "duration": "1.5s"
+            }
+          ],
+          "visual_actions": [
+            {
+              "step": 1,
+              "action": "TRANSFORM",
+              "object_id": "txt_title",
+              "parameters": {
+                "new_text": "Temporal Synchronization & Merging",
+                "position": "top_center",
+                "color": "primary"
+              },
+              "duration": "1.0s"
+            },
+            {
+              "step": 2,
+              "action": "CREATE_RECTANGLE",
+              "object_id": "node_merger",
+              "parameters": {
+                "label": "Merger Agent (Sync Engine)",
+                "position": "bottom_center",
+                "width": 5.0,
+                "height": 1.6,
+                "color": "#8B5CF6"
+              },
+              "duration": "1.0s"
+            },
+            {
+              "step": 3,
+              "action": "CREATE_ARROW",
+              "object_id": "arr_speaker_to_merge",
+              "parameters": {
+                "source_id": "node_speaker",
+                "destination_id": "node_merger",
+                "color": "secondary"
+              },
+              "duration": "0.6s"
+            },
+            {
+              "step": 4,
+              "action": "CREATE_ARROW",
+              "object_id": "arr_writer_to_merge",
+              "parameters": {
+                "source_id": "node_writer",
+                "destination_id": "node_merger",
+                "color": "accent"
+              },
+              "duration": "0.6s"
+            },
+            {
+              "step": 5,
+              "action": "CREATE_ARROW",
+              "object_id": "arr_visual_to_merge",
+              "parameters": {
+                "source_id": "node_visual",
+                "destination_id": "node_merger",
+                "color": "#EC4899"
+              },
+              "duration": "0.6s"
+            },
+            {
+              "step": 6,
+              "action": "HIGHLIGHT",
+              "object_id": "node_merger",
+              "parameters": {
+                "effect": "glow_border",
+                "color": "#8B5CF6"
+              },
+              "duration": "1.5s"
+            }
+          ]
+        }
+      ]
+    },
+    "validation": {
+      "valid": true,
+      "errors": [],
+      "warnings": []
+    }
+  },
+  "metadata": {
+    "agent_pipeline_version": "1.0.0",
+    "target_audience": "Engineering Students"
+  }
+};
+        let currentSceneIndex = 0;
+
+        function renderSceneList() {
+            const listEl = document.getElementById('scene-list');
+            listEl.innerHTML = '';
+            manifestData.scenes.forEach((s, idx) => {
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-3 rounded-xl transition flex flex-col space-y-1 ${idx === currentSceneIndex ? 'active-tab border text-white' : 'hover:bg-slate-800/60 text-slate-400'}`;
+                btn.onclick = () => selectScene(idx);
+                btn.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-blue-400">${s.scene_id}</span>
+                        <span class="text-[10px] text-slate-500">${s.actual_duration_seconds}s</span>
+                    </div>
+                    <div class="text-xs font-medium text-slate-200 line-clamp-1">${s.title}</div>
+                `;
+                listEl.appendChild(btn);
+            });
+        }
+
+        function selectScene(index) {
+            currentSceneIndex = index;
+            const scene = manifestData.scenes[index];
+            
+            document.getElementById('stage-badge').innerText = scene.scene_id;
+            document.getElementById('stage-title').innerText = scene.title;
+            document.getElementById('stage-duration').innerText = scene.actual_duration_seconds + 's';
+            
+            // Visual Board Actions
+            const actionsContainer = document.getElementById('stage-visual-actions');
+            actionsContainer.innerHTML = '';
+            if (scene.visual && scene.visual.visual_actions && scene.visual.visual_actions.length > 0) {
+                scene.visual.visual_actions.forEach(act => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between p-2.5 bg-slate-800/80 rounded-lg text-xs border border-slate-700';
+                    const labelText = act.parameters.label || act.parameters.text || act.parameters.new_text || act.object_id;
+                    row.innerHTML = `
+                        <div class="flex items-center space-x-2">
+                            <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono font-bold text-[10px]">${act.step}</span>
+                            <span class="font-bold text-slate-200">${act.action}</span>
+                            <span class="text-slate-400 font-mono">(#${act.object_id})</span>
+                            <span class="text-cyan-300 ml-2">"${labelText}"</span>
+                        </div>
+                        <span class="text-[10px] text-slate-400 font-mono">${act.duration}</span>
+                    `;
+                    actionsContainer.appendChild(row);
+                });
+            } else {
+                actionsContainer.innerHTML = '<div class="text-xs text-slate-500">No board actions recorded.</div>';
+            }
+
+            // Typography Elements
+            const typoContainer = document.getElementById('stage-typography');
+            typoContainer.innerHTML = '';
+            if (scene.writer && scene.writer.text_elements) {
+                scene.writer.text_elements.forEach(te => {
+                    const card = document.createElement('div');
+                    card.className = 'p-2 bg-slate-800/60 rounded-lg border border-slate-700/60 flex justify-between items-center text-xs';
+                    card.innerHTML = `
+                        <span class="text-slate-200">${te.text}</span>
+                        <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300">${te.action}</span>
+                    `;
+                    typoContainer.appendChild(card);
+                });
+            }
+
+            // Narration
+            document.getElementById('stage-narration').innerText = '"' + scene.speaker.narration + '"';
+
+            // Sync Timeline
+            const timelineContainer = document.getElementById('sync-timeline');
+            timelineContainer.innerHTML = '';
+            scene.sync_layers.forEach(layer => {
+                const row = document.createElement('div');
+                row.className = 'flex items-start space-x-3 p-3 bg-slate-900/60 rounded-xl border border-slate-800 text-xs';
+                row.innerHTML = `
+                    <span class="px-2 py-1 bg-slate-800 rounded text-slate-300 font-mono">${layer.timestamp_start}s - ${layer.timestamp_end}s</span>
+                    <div class="flex-1">
+                        <div class="text-emerald-300 font-medium">${layer.spoken_phrase || ''}</div>
+                        <div class="text-slate-400 text-[11px] mt-1">${layer.text_overlay ? '📝 ' + layer.text_overlay : ''}</div>
+                    </div>
+                `;
+                timelineContainer.appendChild(row);
+            });
+
+            renderSceneList();
+        }
+
+        function playTextToSpeech() {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const scene = manifestData.scenes[currentSceneIndex];
+                const utterance = new SpeechSynthesisUtterance(scene.speaker.narration);
+                utterance.rate = 1.0;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert('Browser does not support SpeechSynthesis.');
+            }
+        }
+
+        // Initialize
+        renderSceneList();
+        selectScene(0);
+    </script>
+</body>
+</html>

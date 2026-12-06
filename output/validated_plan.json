@@ -1,0 +1,362 @@
+{
+  "video": {
+    "topic": "Multi-Agent Architecture for Automated Educational Video Generation",
+    "theme": "dark",
+    "scenes": [
+      {
+        "scene_id": "S1",
+        "duration": 34.22,
+        "narration": "When we try to create educational videos automatically, it is tempting to ask a single system to do everything at once—write the script, time the voiceover, and coordinate every visual element. But when one system juggles all those responsibilities simultaneously, things quickly fall apart. The voiceover loses sync with the ideas, key concepts get dropped, and the structure drifts. To build videos that actually teach effectively, we have to break this overwhelming task into clear, specialized stages.",
+        "text_actions": [
+          {
+            "id": "T1_1",
+            "text": "The Monolithic Bottleneck",
+            "action": "WRITE",
+            "position": "top-center",
+            "start_relation": "scene_start",
+            "duration": "1.5s"
+          },
+          {
+            "id": "T1_2",
+            "text": "Single-Prompt Multimodal Generation",
+            "action": "FADE_IN",
+            "position": "mid-top",
+            "start_relation": "after_T1_1",
+            "duration": "1.0s"
+          },
+          {
+            "id": "T1_3",
+            "text": "Context Drift & Desynchronization",
+            "action": "WRITE",
+            "position": "mid-center",
+            "start_relation": "after_T1_2",
+            "duration": "1.2s"
+          },
+          {
+            "id": "T1_4",
+            "text": "Solution: Decoupled Stage Decomposition",
+            "action": "HIGHLIGHT",
+            "position": "bottom-center",
+            "start_relation": "after_T1_3",
+            "duration": "1.5s"
+          }
+        ],
+        "visual_actions": [
+          {
+            "step": 1,
+            "action": "WRITE_TEXT",
+            "object_id": "txt_title",
+            "parameters": {
+              "text": "The Monolithic Bottleneck",
+              "position": "top_center",
+              "color": "primary"
+            },
+            "duration": "1.5s"
+          },
+          {
+            "step": 2,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "box_mono",
+            "parameters": {
+              "label": "Single Monolithic Model",
+              "position": "center",
+              "width": 5.0,
+              "height": 2.5,
+              "color": "primary"
+            },
+            "duration": "1.0s"
+          },
+          {
+            "step": 3,
+            "action": "DRAW_PATH",
+            "object_id": "path_tasks",
+            "parameters": {
+              "type": "bracket_flow",
+              "from_object": "box_mono",
+              "sub_items": [
+                "Voiceover",
+                "Animation",
+                "Typography",
+                "Timing"
+              ],
+              "position": "bottom_center",
+              "color": "subtext"
+            },
+            "duration": "2.0s"
+          },
+          {
+            "step": 4,
+            "action": "HIGHLIGHT",
+            "object_id": "box_mono",
+            "parameters": {
+              "effect": "shake_and_pulse",
+              "color": "warning"
+            },
+            "duration": "1.5s"
+          },
+          {
+            "step": 5,
+            "action": "WRITE_TEXT",
+            "object_id": "txt_fail_label",
+            "parameters": {
+              "text": "Context Drift & Desync",
+              "position": "bottom_center",
+              "color": "warning"
+            },
+            "duration": "1.2s"
+          }
+        ]
+      },
+      {
+        "scene_id": "S2",
+        "duration": 31.11,
+        "narration": "To solve this bottleneck, we use a hierarchical multi-agent architecture. Instead of one massive prompt, we start with a central outline that defines the curriculum. Then, we fan out the work simultaneously to three dedicated specialists: one writes the spoken narration, one extracts key visual text, and one designs the motion layout. Because they all follow the same strict blueprint, they can work completely independently without stepping on each other.",
+        "text_actions": [
+          {
+            "id": "T2_1",
+            "text": "Hierarchical Multi-Agent Architecture",
+            "action": "WRITE",
+            "position": "top-center",
+            "start_relation": "scene_start",
+            "duration": "1.5s"
+          },
+          {
+            "id": "T2_2",
+            "text": "Central Outline Dispatcher",
+            "action": "FADE_IN",
+            "position": "mid-top",
+            "start_relation": "after_T2_1",
+            "duration": "1.0s"
+          },
+          {
+            "id": "T2_3",
+            "text": "Speaker | Writer | Visual",
+            "action": "FADE_IN",
+            "position": "mid-center",
+            "start_relation": "after_T2_2",
+            "duration": "1.0s"
+          },
+          {
+            "id": "T2_4",
+            "text": "Asynchronous Parallel Fan-Out",
+            "action": "HIGHLIGHT",
+            "position": "bottom-center",
+            "start_relation": "after_T2_3",
+            "duration": "1.2s"
+          }
+        ],
+        "visual_actions": [
+          {
+            "step": 1,
+            "action": "TRANSFORM",
+            "object_id": "txt_title",
+            "parameters": {
+              "new_text": "Hierarchical Multi-Agent Architecture",
+              "position": "top_center",
+              "color": "primary"
+            },
+            "duration": "1.0s"
+          },
+          {
+            "step": 2,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_outline",
+            "parameters": {
+              "label": "Outline Dispatcher",
+              "position": "top_mid",
+              "width": 3.8,
+              "height": 1.4,
+              "color": "primary"
+            },
+            "duration": "1.2s"
+          },
+          {
+            "step": 3,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_speaker",
+            "parameters": {
+              "label": "Speaker Agent",
+              "position": "mid_left",
+              "width": 2.8,
+              "height": 1.4,
+              "color": "secondary"
+            },
+            "duration": "0.8s"
+          },
+          {
+            "step": 4,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_writer",
+            "parameters": {
+              "label": "Writer Agent",
+              "position": "mid_center",
+              "width": 2.8,
+              "height": 1.4,
+              "color": "accent"
+            },
+            "duration": "0.8s"
+          },
+          {
+            "step": 5,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_visual",
+            "parameters": {
+              "label": "Visual Agent",
+              "position": "mid_right",
+              "width": 2.8,
+              "height": 1.4,
+              "color": "#EC4899"
+            },
+            "duration": "0.8s"
+          },
+          {
+            "step": 6,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_out_to_speaker",
+            "parameters": {
+              "source_id": "node_outline",
+              "destination_id": "node_speaker",
+              "color": "subtext"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 7,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_out_to_writer",
+            "parameters": {
+              "source_id": "node_outline",
+              "destination_id": "node_writer",
+              "color": "subtext"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 8,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_out_to_visual",
+            "parameters": {
+              "source_id": "node_outline",
+              "destination_id": "node_visual",
+              "color": "subtext"
+            },
+            "duration": "0.6s"
+          }
+        ]
+      },
+      {
+        "scene_id": "S3",
+        "duration": 28.89,
+        "narration": "Once our three specialists finish their work, we enter the final stage: temporal merging. Think of this like an automated video editor. The merger takes the recorded voiceover, measures its exact spoken timing, and clamps each visual animation and text overlay directly to those audio anchors. If an animation runs slightly too long, the merger automatically adjusts the pace so everything lands in perfect harmony.",
+        "text_actions": [
+          {
+            "id": "T3_1",
+            "text": "Temporal Merging & Synchronization",
+            "action": "WRITE",
+            "position": "top-center",
+            "start_relation": "scene_start",
+            "duration": "1.5s"
+          },
+          {
+            "id": "T3_2",
+            "text": "Audio Syllable Anchoring",
+            "action": "FADE_IN",
+            "position": "mid-top",
+            "start_relation": "after_T3_1",
+            "duration": "1.0s"
+          },
+          {
+            "id": "T3_3",
+            "text": "Dynamic Keyframe Alignment",
+            "action": "TRANSFORM",
+            "position": "mid-center",
+            "start_relation": "after_T3_2",
+            "duration": "1.2s"
+          },
+          {
+            "id": "T3_4",
+            "text": "Unified Production Master Manifest",
+            "action": "HIGHLIGHT",
+            "position": "bottom-center",
+            "start_relation": "after_T3_3",
+            "duration": "1.5s"
+          }
+        ],
+        "visual_actions": [
+          {
+            "step": 1,
+            "action": "TRANSFORM",
+            "object_id": "txt_title",
+            "parameters": {
+              "new_text": "Temporal Synchronization & Merging",
+              "position": "top_center",
+              "color": "primary"
+            },
+            "duration": "1.0s"
+          },
+          {
+            "step": 2,
+            "action": "CREATE_RECTANGLE",
+            "object_id": "node_merger",
+            "parameters": {
+              "label": "Merger Agent (Sync Engine)",
+              "position": "bottom_center",
+              "width": 5.0,
+              "height": 1.6,
+              "color": "#8B5CF6"
+            },
+            "duration": "1.0s"
+          },
+          {
+            "step": 3,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_speaker_to_merge",
+            "parameters": {
+              "source_id": "node_speaker",
+              "destination_id": "node_merger",
+              "color": "secondary"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 4,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_writer_to_merge",
+            "parameters": {
+              "source_id": "node_writer",
+              "destination_id": "node_merger",
+              "color": "accent"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 5,
+            "action": "CREATE_ARROW",
+            "object_id": "arr_visual_to_merge",
+            "parameters": {
+              "source_id": "node_visual",
+              "destination_id": "node_merger",
+              "color": "#EC4899"
+            },
+            "duration": "0.6s"
+          },
+          {
+            "step": 6,
+            "action": "HIGHLIGHT",
+            "object_id": "node_merger",
+            "parameters": {
+              "effect": "glow_border",
+              "color": "#8B5CF6"
+            },
+            "duration": "1.5s"
+          }
+        ]
+      }
+    ]
+  },
+  "validation": {
+    "valid": true,
+    "errors": [],
+    "warnings": []
+  }
+}
